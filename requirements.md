@@ -1,10 +1,11 @@
 # Requirements
 
-- Present Elhamuddin Mukhtari as a full-stack developer and local software tester.
-- Create a professional personal portfolio that introduces the owner and makes project information and contact options easy to add.
-- Use React, ReactDOM, TypeScript, Vite and Tailwind CSS; do not add UI libraries.
-- Use a deep navy/near-black background, crisp white typography, electric-blue accents, generous spacing and a crafted editorial feel.
-- Use `Space Grotesk` and `Inter` CSS font variables with sensible fallbacks.
-- Ensure responsive layout, accessible structure and keyboard focus; respect reduced-motion settings.
-- Do not invent project names, descriptions, results, clients, testimonials, awards, revenue, user counts, email addresses, social handles or URLs. Unknown details must be straightforward to update.
-- No publication was requested; provide a working preview and preserve the editable source project.
+The site presents Elhamuddin Mukhtari as a full-stack developer and local software tester, with the supplied bio, Kabul base and stated international-remote availability. It includes five supplied project entries and their provided descriptions and URLs, grouped skills using only the supplied technology list, and the provided email and LinkedIn profile.
+
+The page uses React, ReactDOM, TypeScript, Vite and Tailwind CSS with no additional UI libraries. Its editorial visual style retains the near-black navy background, crisp white type, electric-blue accents, Space Grotesk and Inter font variables, and the custom software/travel-inspired graphic.
+
+The header remains available while scrolling and provides Work, About and Contact links plus “Let’s talk.” On mobile it exposes an accessible labeled menu button; the overlay closes after selecting a link and supports Escape. Keep the layout responsive, keyboard accessible, readable, and respectful of reduced-motion preferences.
+
+Use the user-provided project names, summaries, locations, availability, email and profile URL as supplied. Do not claim project status, outcomes, clients, awards, revenue or user counts that were not provided. Project-specific technology stacks were not supplied, so show the technology inventory only in its grouped Skills section rather than attributing skills to individual projects. Do not expose employer or confidential testing details.
+
+The project is saved for preview; publication is not requested.

@@ -1,6 +1,6 @@
 # Elhamuddin Mukhtari — Portfolio
 
-A responsive personal portfolio built with React, TypeScript, Vite and Tailwind CSS. It uses no additional UI libraries.
+A responsive portfolio built with React, TypeScript, Vite and Tailwind CSS, with no additional UI libraries.
 
 ## Run locally
 
@@ -8,8 +8,6 @@ Install dependencies with `pnpm install`, then run `pnpm dev`. Build a productio
 
 ## Update the portfolio content
 
-Edit `src/content.ts` to update the name, role labels, introduction, profile copy and project categories. Replace the two starter work categories with real project titles, accurate summaries and verified URLs. A project link appears only when its `href` is set.
+Edit `src/content.ts` to change the owner bio, availability, project summaries and URLs, grouped skills, email or profile links. Keep project-specific technology lists empty unless you can confirm which technologies were used for each project; the supplied skills already appear in their own grouped section.
 
-Add an email address to `contact.email` and profile URLs to `contact.links` in the same file. Contact links appear only after real details are added; no example address or social profile is wired into the site.
-
-The design tokens, type variables, responsive rules and reduced-motion behavior are in `src/index.css`. The project identity mark is `assets/images/icon.png` and the browser favicon is `public/favicon.svg`.
+The mobile navigation and page layout are in `src/App.tsx`; responsive styles, font variables, and reduced-motion behavior are in `src/index.css`. The project identity mark is `assets/images/icon.png` and the browser favicon is `public/favicon.svg`.
