@@ -1,7 +1,7 @@
 # Architecture & design
 
 ## Product
-A static, client-rendered one-page portfolio for Elhamuddin Mukhtari, a full-stack developer and local software tester. The page covers introduction, five supplied projects, profile, grouped skills and contact. User-provided copy, project URLs, skills and contact details live in `src/content.ts`; presentation remains in `src/App.tsx`.
+A static, client-rendered one-page portfolio for Elhamuddin Mukhtari, a full-stack developer and software tester. The page covers introduction, five supplied projects, three factual case studies, nine services, public starting prices, the owner-approved work process, About, grouped skills and contact, with a downloadable CV. User-provided copy, services, project URLs and stacks, case-study details, prices, process, skills and contact details live in `src/content.ts`; presentation remains in `src/App.tsx`. The supplied CV is served from `public/CV-2026.pdf`.
 
 ## Stack
 React and ReactDOM render the interface; TypeScript models the content; Vite handles development and production bundling; Tailwind CSS v4 is integrated through the official Vite plugin, with authored CSS for the visual design. No UI/component libraries or backend are used.
@@ -13,13 +13,13 @@ React and ReactDOM render the interface; TypeScript models the content; Vite han
 
 **Color philosophy:** Near-black navy provides a focused canvas; warm-white typography keeps copy readable; electric blue signals links, focus, and system detail. Muted blue-gray lines add depth without competing with the work.
 
-**Layout paradigm:** Broad editorial columns, an asymmetrical hero, persistent compact navigation, and full-width section dividers. Project cards flow responsively; skill groups use concise, scannable lists.
+**Layout paradigm:** Broad editorial columns, an asymmetrical hero, persistent compact navigation, full-width section dividers, and editorial project, case-study, service, and pricing cards. Added content stacks clearly on mobile; pricing uses stacked cards instead of a cramped table, while case studies use single-column layouts.
 
 **Signature elements:** Custom EM monogram; fine-lined orbit/route illustration; uppercase field-note labels and numbered markers.
 
-**Interaction philosophy:** Anchor navigation, a clearly labeled mobile-menu button and overlay that closes on selection or Escape, plus visible keyboard focus and hover states. Selected Work includes keyboard-operable category filters derived from supplied project labels, with pressed state and a live result count. Filtering stays in local React state and leaves project data unchanged. No scroll hijacking or autoplay.
+**Interaction philosophy:** Anchor navigation, an accessible mobile-menu button and overlay that closes on selection or Escape, a persistent dark/light toggle, a same-origin CV download, clear contact links, and visible keyboard focus and hover states. The supplied hero portrait responds to fine-pointer movement with restrained CSS perspective/parallax; category filtering remains keyboard-operable, and scroll reveals run only when motion is allowed. No scroll hijacking or autoplay.
 
-**Animation:** Brief entrance motion, subtle card lift and arrow shift, and a restrained mobile-menu transition; all reduced when `prefers-reduced-motion: reduce` is set.
+**Animation:** Brief entrance and scroll-reveal motion, a gentle pointer-following portrait tilt/highlight, animated logo and button feedback, subtle card lift and arrow shift, and a restrained mobile-menu/theme transition. Motion is disabled or reduced when `prefers-reduced-motion: reduce` is set, and touch users do not receive pointer-driven tilt.
 
 **Typography system:** `Space Grotesk` for display headings and `Inter` for body copy, with system sans-serif fallbacks. Responsive fluid sizing; readable body measure.
 
@@ -32,4 +32,4 @@ React and ReactDOM render the interface; TypeScript models the content; Vite han
 **Signature brand color:** Electric blue `#73A9FF`.
 
 ## Content and structure
-`src/content.ts` stores owner copy, the five supplied project summaries and verified-in-brief URLs, public screenshot paths and alt text, grouped skills, email, and LinkedIn. Project screenshots are optimized WebP assets in managed public storage, served from `/manus-storage/public/...`; cards show the full image without cropping and link it to the project's supplied URL. No per-project stack was supplied, so skill tags remain in a distinct skills section. The footer uses the dynamic year. `public/manus-routes.json` declares the home route.
+`src/content.ts` stores the owner-approved bios, supplied hero portrait path and alt text, nine services, five project summaries and URLs, per-project technology stacks, three case-study snapshots, five public USD pricing entries, the five-step work process, grouped skills, email, and LinkedIn. The portrait and project screenshots are optimized WebP assets in managed public storage, served from `/manus-storage/public/...`; project cards show the full screenshot without cropping and link it to the project's supplied URL. Case studies reuse those project images and link to their corresponding project pages. The CV is a static public asset at `public/CV-2026.pdf`. The dark/light selection is stored in `localStorage` with dark as the default. The footer uses the dynamic year. `public/manus-routes.json` declares the home route.

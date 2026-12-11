@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
     <meta name="theme-color" content="#07111c" />
     <meta name="description" content="The portfolio of Elhamuddin Mukhtari, a full-stack developer and local software tester." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
