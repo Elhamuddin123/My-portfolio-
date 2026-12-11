@@ -17,7 +17,7 @@ React and ReactDOM render the interface; TypeScript models the content; Vite han
 
 **Signature elements:** Custom EM monogram; fine-lined orbit/route illustration; uppercase field-note labels and numbered markers.
 
-**Interaction philosophy:** Anchor navigation, a clearly labeled mobile-menu button and overlay that closes on selection or Escape, plus visible keyboard focus and hover states. No scroll hijacking or autoplay.
+**Interaction philosophy:** Anchor navigation, a clearly labeled mobile-menu button and overlay that closes on selection or Escape, plus visible keyboard focus and hover states. Selected Work includes keyboard-operable category filters derived from supplied project labels, with pressed state and a live result count. Filtering stays in local React state and leaves project data unchanged. No scroll hijacking or autoplay.
 
 **Animation:** Brief entrance motion, subtle card lift and arrow shift, and a restrained mobile-menu transition; all reduced when `prefers-reduced-motion: reduce` is set.
 

@@ -118,6 +118,13 @@ h1, h2, h3, p { margin-top: 0; }
 .work-note { margin-top: auto; color: #72849a; font-size: 7px; letter-spacing: .16em; }
 .work-footnote { display: flex; align-items: center; gap: 10px; margin-top: 21px; color: #7f90a4; font-size: 9px; letter-spacing: .02em; }
 .tiny-cross { color: var(--blue); font-size: 15px; }
+.work-filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: -15px 0 25px; }
+.project-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-filter { min-height: 35px; display: inline-flex; align-items: center; gap: 9px; padding: 0 11px; border: 1px solid var(--line); background: transparent; color: #aebccc; font-family: var(--font-body); font-size: 10px; cursor: pointer; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+.project-filter:hover { border-color: rgba(115, 169, 255, .55); color: var(--paper); }
+.project-filter.is-active { border-color: rgba(115, 169, 255, .7); background: rgba(115, 169, 255, .1); color: var(--blue); }
+.project-filter-count { color: #70849a; font-family: var(--font-heading); font-size: 9px; }
+.project-results { flex: 0 0 auto; margin: 0; color: #8496aa; font-size: 9px; letter-spacing: .08em; white-space: nowrap; }
 
 .about-section { border-block: 1px solid var(--line); background: #0a1724; }
 .about-inner { min-height: 410px; display: grid; grid-template-columns: 92px minmax(0, 1fr) 247px; align-items: center; gap: 36px; padding-block: 70px; }
@@ -229,6 +236,9 @@ h1, h2, h3, p { margin-top: 0; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 27px; }
   .section-heading h2, .about-content h2 { margin-top: 17px; font-size: 43px; }
   .section-summary { max-width: 460px; font-size: 11px; }
+  .work-filter-bar { align-items: flex-start; flex-direction: column; gap: 13px; margin-top: -3px; margin-bottom: 22px; }
+  .project-filters { gap: 7px; }
+  .project-filter { min-height: 34px; padding-inline: 10px; font-size: 9px; }
   .work-grid { grid-template-columns: 1fr; gap: 12px; }
   .work-card { min-height: 310px; }
   .work-card-art { height: 138px; }

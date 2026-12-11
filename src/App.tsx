@@ -86,12 +86,22 @@ function WorkCard({ item }: { item: (typeof work)[number] }) {
   );
 }
 
+function projectCategory(item: (typeof work)[number]) {
+  return item.eyebrow.split(' · ')[0];
+}
+
+const projectCategories = ['All projects', ...Array.from(new Set(work.map(projectCategory)))];
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState('Copy email');
+  const [activeCategory, setActiveCategory] = useState('All projects');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const year = new Date().getFullYear();
   const linkedin = contact.links.find((link) => link.label === 'LinkedIn');
+  const filteredWork = activeCategory === 'All projects'
+    ? work
+    : work.filter((item) => projectCategory(item) === activeCategory);
   const closeMenu = () => setMenuOpen(false);
   const copyEmail = async () => {
     try {
@@ -173,7 +183,28 @@ function App() {
             <div><p className="eyebrow"><span className="section-number">01</span> / SELECTED WORK</p><h2 id="work-heading">Projects built<br /><span>for the real world.</span></h2></div>
             <p className="section-summary">A selection of work across travel, food, appointments, business software, and shipping. Each project is described on the information provided.</p>
           </div>
-          <div className="work-grid">{work.map((item) => <WorkCard key={item.number} item={item} />)}</div>
+          <div className="work-filter-bar">
+            <div className="project-filters" role="group" aria-label="Filter projects by category">
+              {projectCategories.map((category) => {
+                const count = category === 'All projects'
+                  ? work.length
+                  : work.filter((item) => projectCategory(item) === category).length;
+                return (
+                  <button
+                    className={`project-filter${activeCategory === category ? ' is-active' : ''}`}
+                    type="button"
+                    key={category}
+                    aria-pressed={activeCategory === category}
+                    onClick={() => setActiveCategory(category)}
+                  >
+                    <span>{category}</span><span className="project-filter-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="project-results" role="status" aria-live="polite">Showing {filteredWork.length} of {work.length} projects</p>
+          </div>
+          <div className="work-grid">{filteredWork.map((item) => <WorkCard key={item.number} item={item} />)}</div>
           <div className="work-footnote"><span className="tiny-cross">+</span><span>Project links open in a new tab.</span></div>
         </section>
 
