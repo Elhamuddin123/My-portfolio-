@@ -32,4 +32,4 @@ React and ReactDOM render the interface; TypeScript models the content; Vite han
 **Signature brand color:** Electric blue `#73A9FF`.
 
 ## Content and structure
-`src/content.ts` stores owner copy, the five supplied project summaries and verified-in-brief URLs, grouped skills, email, and LinkedIn. No per-project stack was supplied, so skill tags remain in a distinct skills section. The footer uses the dynamic year. `public/manus-routes.json` declares the home route.
+`src/content.ts` stores owner copy, the five supplied project summaries and verified-in-brief URLs, public screenshot paths and alt text, grouped skills, email, and LinkedIn. Project screenshots are optimized WebP assets in managed public storage, served from `/manus-storage/public/...`; cards show the full image without cropping and link it to the project's supplied URL. No per-project stack was supplied, so skill tags remain in a distinct skills section. The footer uses the dynamic year. `public/manus-routes.json` declares the home route.

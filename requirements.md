@@ -8,6 +8,8 @@ The header remains available while scrolling and provides Work, About and Contac
 
 The Selected Work section provides an “All projects” option and category filters derived from the supplied project labels. Filters update the visible cards in place, expose their selected state to assistive technology, and announce the visible project count without altering project details.
 
+Each supplied project card includes an optimized screenshot captured from its public project URL when available. The screenshot is a keyboard-accessible link to that project; use descriptive alternative text, lazy-load the images, and do not crop or fabricate interface details.
+
 Use the user-provided project names, summaries, locations, availability, email and profile URL as supplied. Do not claim project status, outcomes, clients, awards, revenue or user counts that were not provided. Project-specific technology stacks were not supplied, so show the technology inventory only in its grouped Skills section rather than attributing skills to individual projects. Do not expose employer or confidential testing details.
 
 The project is saved for preview; publication is not requested.

@@ -72,7 +72,27 @@ function WorkArtwork({ kind }: { kind: 'route' | 'code' }) {
 function WorkCard({ item }: { item: (typeof work)[number] }) {
   return (
     <article className="work-card">
-      <div className="work-card-art"><WorkArtwork kind={item.accent} /><span className="work-number">{item.number}</span></div>
+      <a
+        className={`work-card-art project-preview${item.previewImage ? '' : ' is-illustrated'}`}
+        href={item.href}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={item.previewAlt ? `${item.previewAlt}; open website in a new tab` : `Open ${item.title} website in a new tab`}
+      >
+        {item.previewImage ? (
+          <img
+            className="project-preview-image"
+            src={item.previewImage}
+            alt={item.previewAlt ?? `${item.title} website screenshot`}
+            width="893"
+            height="768"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : <WorkArtwork kind={item.accent} />}
+        <span className="work-number" aria-hidden="true">{item.number}</span>
+        <span className="project-preview-cta" aria-hidden="true">VISIT WEBSITE <ArrowIcon diagonal /></span>
+      </a>
       <div className="work-card-copy">
         <div className="work-meta"><span>{item.eyebrow}</span><span className="meta-dash" /></div>
         <h3>{item.title}</h3>
