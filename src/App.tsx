@@ -88,10 +88,20 @@ function WorkCard({ item }: { item: (typeof work)[number] }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('Copy email');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const year = new Date().getFullYear();
   const linkedin = contact.links.find((link) => link.label === 'LinkedIn');
   const closeMenu = () => setMenuOpen(false);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopyStatus('Copied');
+    } catch {
+      setCopyStatus('Select email above');
+    }
+    window.setTimeout(() => setCopyStatus('Copy email'), 1800);
+  };
 
   return (
     <div className="site-shell min-h-screen bg-[#07111c] text-white">
@@ -211,6 +221,12 @@ function App() {
             <div className="contact-links">
               <a className="contact-link" href={`mailto:${contact.email}`}><span>{contact.email}</span><ArrowIcon diagonal /></a>
               {contact.links.map((link) => <a className="contact-link" key={link.label} href={link.href} target="_blank" rel="noreferrer"><span>{link.label}</span><ArrowIcon diagonal /></a>)}
+            </div>
+            <div className="copy-email-row">
+              <button className="copy-email" type="button" onClick={copyEmail} aria-label={copyStatus === 'Copied' ? 'Email copied to clipboard' : `Copy ${contact.email} to clipboard`}>
+                <span aria-live="polite">{copyStatus}</span>
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><rect x="5.5" y="2.5" width="8" height="9" rx="1" stroke="currentColor" /><path d="M10.5 13.5h-6a1 1 0 0 1-1-1v-8" stroke="currentColor" strokeLinecap="round" /></svg>
+              </button>
             </div>
           </div>
           <div className="contact-bottomline"><span>ELHAMUDDIN MUKHTARI</span><span>FULL-STACK DEVELOPER / LOCAL SOFTWARE TESTER</span></div>
