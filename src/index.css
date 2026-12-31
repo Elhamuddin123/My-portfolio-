@@ -588,7 +588,7 @@ h1, h2, h3, p { margin-top: 0; }
   .process-step:nth-child(4) { grid-column: 1 / 2; }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 900px) {
   .site-header { min-height: 73px; padding-inline: 22px; }
   .desktop-nav, .header-cta { display: none; }
   .menu-toggle { width: 44px; height: 44px; display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
