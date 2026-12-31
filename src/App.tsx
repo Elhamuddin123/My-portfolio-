@@ -102,11 +102,13 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState('Copy email');
   const [activeCategory, setActiveCategory] = useState('All projects');
+  const [activeServiceIndex, setActiveServiceIndex] = useState<number | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
   const year = new Date().getFullYear();
   const linkedin = contact.links.find((link) => link.label === 'LinkedIn');
   const filteredWork = activeCategory === 'All projects' ? work : work.filter((item) => projectCategory(item) === activeCategory);
+  const activeService = activeServiceIndex === null ? null : services[activeServiceIndex];
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
@@ -203,7 +205,27 @@ function App() {
 
         <section className="services-section section-wrap" id="services" aria-labelledby="services-heading">
           <div className="section-heading" data-reveal><div><p className="eyebrow"><span className="section-number">04</span> / SERVICES</p><h2 id="services-heading">Let’s make<br /><span>it work.</span></h2></div><p className="section-summary">Practical help across the whole product—from an early idea to a tested, ready-to-use digital tool.</p></div>
-          <div className="services-grid">{services.map((service, index) => <article className={`service-card service-card-${index + 1}`} data-reveal key={service.title}><div className="service-card-head"><span>{String(index + 1).padStart(2, '0')}</span><span className="service-badge">{index < 3 ? 'PRODUCT' : index < 7 ? 'PLATFORM' : 'ENGINEERING'}</span></div><ServiceVisual index={index} /><h3>{service.title}</h3><span className="service-card-underline" aria-hidden="true" /></article>)}</div>
+          <div className="services-grid">{services.map((service, index) => {
+            const isActive = activeServiceIndex === index;
+            return <article className={`service-card service-card-${index + 1}${isActive ? ' is-active' : ''}`} data-reveal key={service.title}>
+              <div className="service-card-head"><span>{String(index + 1).padStart(2, '0')}</span><span className="service-badge">{index < 3 ? 'PRODUCT' : index < 7 ? 'PLATFORM' : 'ENGINEERING'}</span></div>
+              <ServiceVisual index={index} />
+              <h3>{service.title}</h3>
+              <button className="service-select" type="button" aria-expanded={isActive} aria-controls="service-story" aria-label={`${isActive ? 'Close' : 'Explore'} ${service.title}`} onClick={() => setActiveServiceIndex(isActive ? null : index)}>
+                <span>{isActive ? 'Selected' : 'Explore service'}</span><span className="service-select-mark" aria-hidden="true">{isActive ? '−' : '+'}</span>
+              </button>
+              <span className="service-card-underline" aria-hidden="true" />
+            </article>;
+          })}</div>
+          <div className="service-story-panel" id="service-story" aria-labelledby="service-story-heading" aria-live="polite">
+            <div className="service-story-copy" key={activeService?.title ?? 'service-prompt'}>
+              <p className="eyebrow"><span className="section-number">{activeServiceIndex === null ? '→' : String(activeServiceIndex + 1).padStart(2, '0')}</span> / A SERVICE, STEP BY STEP</p>
+              <h3 id="service-story-heading">{activeService?.title ?? 'A clear path from idea to launch.'}</h3>
+              <p>{activeService?.story ?? 'Choose any service above to see how that work can move from a first conversation through to review and launch.'}</p>
+              <a className="button button-primary service-story-cta" href="#contact">{activeService ? 'Discuss this service' : 'Start a conversation'} <ArrowIcon diagonal /></a>
+            </div>
+            <ol className="service-story-steps" aria-label="Typical project steps">{workProcess.map((step, index) => <li key={step.title}><span className="service-step-mark">{String(index + 1).padStart(2, '0')}</span><span className="service-step-title">{step.title}</span></li>)}</ol>
+          </div>
           <div className="services-outro" data-reveal><span>Have a project in mind?</span><a href="#contact">Tell me about it <ArrowIcon diagonal /></a></div>
         </section>
 

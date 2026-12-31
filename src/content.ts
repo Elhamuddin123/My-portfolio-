@@ -22,6 +22,7 @@ export type SkillGroup = {
 
 export type PortfolioService = {
   title: string;
+  story: string;
 };
 
 export type PriceOffering = {
@@ -57,15 +58,15 @@ export const profile = {
 };
 
 export const services: PortfolioService[] = [
-  { title: 'Mobile App Development' },
-  { title: 'Custom Database Development' },
-  { title: 'Custom CRM Dashboard' },
-  { title: 'Web App' },
-  { title: 'Website (Static/Dynamic)' },
-  { title: 'Hosting / Domain / Deploying' },
-  { title: 'Logo Design' },
-  { title: 'Full-Stack Development' },
-  { title: 'API Development' },
+  { title: 'Mobile App Development', story: 'Choose the key mobile journeys, agree the scope, then build and review those flows with a tester’s eye.' },
+  { title: 'Custom Database Development', story: 'Map the information and how it relates, shape the structure around the agreed needs, then review how it supports the product.' },
+  { title: 'Custom CRM Dashboard', story: 'Start with the records and tasks that matter, define useful views, then build and review the agreed dashboard flow.' },
+  { title: 'Web App', story: 'Map the main user journey, build the agreed features, and review key tasks across the application.' },
+  { title: 'Website (Static/Dynamic)', story: 'Plan the page structure, build for small and large screens, then check links and contact paths before launch.' },
+  { title: 'Hosting / Domain / Deploying', story: 'Choose the deployment setup, connect the agreed hosting and domain settings, then verify the release.' },
+  { title: 'Logo Design', story: 'Explore an identity direction, refine the selected route, and prepare the logo files for use.' },
+  { title: 'Full-Stack Development', story: 'Connect interface, backend, and data around the agreed workflows, then review the journey end to end.' },
+  { title: 'API Development', story: 'Agree endpoints and data contracts, build the requested API behavior, then review the integration flow.' },
 ];
 
 export const work: WorkProject[] = [
