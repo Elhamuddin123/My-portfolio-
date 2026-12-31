@@ -1,13 +1,13 @@
 # Architecture & design
 
 ## Product
-A static, client-rendered one-page portfolio for Elhamuddin Mukhtari, a full-stack developer and software tester. The page covers introduction, five supplied projects, three factual case studies, nine services, public starting prices, the owner-approved work process, About, grouped skills and contact, with a downloadable CV. User-provided copy, services, project URLs and stacks, case-study details, prices, process, skills and contact details live in `src/content.ts`; presentation remains in `src/App.tsx`. The supplied CV is served from `public/CV-2026.pdf`.
+A static, client-rendered one-page portfolio for Elhamuddin Mukhtari, a full-stack developer and software tester. The page covers introduction, five supplied personal projects (including Bawar Eats), three factual case studies, a visually separate PivotalNova company-experience section, nine services, public starting prices, the owner-approved work process, About, grouped skills and contact, with a downloadable CV. PivotalNova examples and AI/automation capabilities are labeled company work; user-provided role-level contributions are stated separately and no project-specific individual ownership is implied. User-provided personal copy, services, project URLs and stacks, case-study details, prices, process, skills and contact details live in `src/content.ts`; presentation and the company-attribution section remain in `src/App.tsx`. The supplied CV is served from `public/CV-2026.pdf`.
 
 ## Stack
 React and ReactDOM render the interface; TypeScript models the content; Vite handles development and production bundling; Tailwind CSS v4 is integrated through the official Vite plugin, with authored CSS for the visual design. No UI/component libraries or backend are used.
 
 ## Design direction
-**Design movement:** Contemporary editorial / independent software studio, with the precision of a field notebook.
+**Design movement:** Premium editorial and product-led design, with a restrained bold-technology accent and the precision of a field notebook. This is the owner-approved A+B blend with a small C accent; PivotalNova supplies content/reference only, not a visual identity to copy.
 
 **Core principles:** Present one person and clearly stated roles. Let typography and spacing establish confidence. Keep project details factual and editable. Make each control accessible and calm in motion.
 
