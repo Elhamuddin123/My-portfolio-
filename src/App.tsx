@@ -217,11 +217,12 @@ function App() {
         <nav className="main-nav desktop-nav" aria-label="Main navigation">
           <a href="#work"><span>01</span> Work</a>
           <a href="#case-studies"><span>02</span> Case Studies</a>
-          <a href="#services"><span>03</span> Services</a>
-          <a href="#pricing"><span>04</span> Pricing</a>
-          <a href="#about"><span>05</span> About</a>
-          <a href="#process"><span>06</span> Process</a>
-          <a href="#contact"><span>07</span> Contact</a>
+          <a href="#company-work"><span>03</span> Company work</a>
+          <a href="#services"><span>04</span> Services</a>
+          <a href="#pricing"><span>05</span> Pricing</a>
+          <a href="#about"><span>06</span> About</a>
+          <a href="#process"><span>07</span> Process</a>
+          <a href="#contact"><span>08</span> Contact</a>
         </nav>
         <a className="header-cta" href="#contact">Let’s talk <ArrowIcon diagonal /></a>
         <div className="header-controls">
@@ -261,11 +262,12 @@ function App() {
           <nav aria-label="Mobile navigation">
             <a href="#work" onClick={closeMenu}><span>01</span> Work <ArrowIcon /></a>
             <a href="#case-studies" onClick={closeMenu}><span>02</span> Case Studies <ArrowIcon /></a>
-            <a href="#services" onClick={closeMenu}><span>03</span> Services <ArrowIcon /></a>
-            <a href="#pricing" onClick={closeMenu}><span>04</span> Pricing <ArrowIcon /></a>
-            <a href="#about" onClick={closeMenu}><span>05</span> About <ArrowIcon /></a>
-            <a href="#process" onClick={closeMenu}><span>06</span> How I work <ArrowIcon /></a>
-            <a href="#contact" onClick={closeMenu}><span>07</span> Contact <ArrowIcon /></a>
+            <a href="#company-work" onClick={closeMenu}><span>03</span> Company work <ArrowIcon /></a>
+            <a href="#services" onClick={closeMenu}><span>04</span> Services <ArrowIcon /></a>
+            <a href="#pricing" onClick={closeMenu}><span>05</span> Pricing <ArrowIcon /></a>
+            <a href="#about" onClick={closeMenu}><span>06</span> About <ArrowIcon /></a>
+            <a href="#process" onClick={closeMenu}><span>07</span> How I work <ArrowIcon /></a>
+            <a href="#contact" onClick={closeMenu}><span>08</span> Contact <ArrowIcon /></a>
             <a className="mobile-talk" href="#contact" onClick={closeMenu}>Let’s talk <ArrowIcon diagonal /></a>
           </nav>
         </div>
@@ -361,9 +363,39 @@ function App() {
           </div>
         </section>
 
+        <section className="company-work-section section-wrap" id="company-work" aria-labelledby="company-work-heading">
+          <div className="section-heading" data-reveal>
+            <div><p className="eyebrow"><span className="section-number">03</span> / COMPANY EXPERIENCE</p><h2 id="company-work-heading">Work at<br /><span>PivotalNova.</span></h2></div>
+            <p className="section-summary">The examples and capabilities below are PivotalNova company work—not personal client projects. My role: Full Stack Developer and Technology Decision Maker.</p>
+          </div>
+          <div className="company-role-note" data-reveal>
+            <p><strong>My contribution, stated separately:</strong> architecture, APIs, databases, and translating business requirements into technical decisions. No individual contribution to a named example is claimed here.</p>
+          </div>
+          <div className="company-work-grid">
+            <article className="company-panel" data-reveal>
+              <p className="eyebrow">PIVOTALNOVA · COMPANY / CLIENT EXAMPLES</p>
+              <h3>Selected company work</h3>
+              <ul className="company-example-list">
+                {['Golden Life Construction', 'ARC MMA', 'Xponential Construction', 'Accordions by De Vincenzo', 'Quick Moving Services', 'Tmoor Alharmain', 'Fars Development'].map((name) => <li key={name}><span>{name}</span><span className="company-tag">Company work</span></li>)}
+              </ul>
+            </article>
+            <article className="company-panel ai-panel" data-reveal>
+              <p className="eyebrow">PIVOTALNOVA · COMPANY CAPABILITIES</p>
+              <h3>AI &amp; automation</h3>
+              <p>Company-described systems include inquiry and customer-support agents, AI reception, scheduling, lead follow-up, and back-office automation.</p>
+              <ul className="ai-guardrails">
+                <li>Approval workflows for consequential actions</li>
+                <li>Human escalation for uncertain or sensitive requests</li>
+                <li>Action logging for operational visibility</li>
+              </ul>
+              <p className="attribution-note">These are PivotalNova capabilities and demos; my personal implementation contribution to any individual system is not specified.</p>
+            </article>
+          </div>
+        </section>
+
         <section className="services-section section-wrap" id="services" aria-labelledby="services-heading">
           <div className="section-heading services-heading" data-reveal>
-            <div><p className="eyebrow"><span className="section-number">03</span> / SERVICES</p><h2 id="services-heading">Services I can<br /><span>help with.</span></h2></div>
+            <div><p className="eyebrow"><span className="section-number">04</span> / SERVICES</p><h2 id="services-heading">Services I can<br /><span>help with.</span></h2></div>
             <p className="section-summary">Services I offer to clients across mobile, web, databases, delivery, and design.</p>
           </div>
           <div className="services-grid">
@@ -379,7 +411,7 @@ function App() {
 
         <section className="pricing-section section-wrap" id="pricing" aria-labelledby="pricing-heading">
           <div className="section-heading pricing-heading" data-reveal>
-            <div><p className="eyebrow"><span className="section-number">04</span> / STARTING PRICES</p><h2 id="pricing-heading">Clear starting points.<br /><span>Scoped to your project.</span></h2></div>
+            <div><p className="eyebrow"><span className="section-number">05</span> / STARTING PRICES</p><h2 id="pricing-heading">Clear starting points.<br /><span>Scoped to your project.</span></h2></div>
             <p className="section-summary">A guide to starting costs. Tell me what you need and I’ll scope a tailored estimate.</p>
           </div>
           <div className="pricing-grid">
@@ -399,7 +431,7 @@ function App() {
           <div className="about-inner section-wrap" data-reveal>
             <div className="about-stamp"><span>EM</span><i /></div>
             <div className="about-content">
-              <p className="eyebrow"><span className="section-number">05</span> / ABOUT ME</p>
+              <p className="eyebrow"><span className="section-number">06</span> / ABOUT ME</p>
               <h2 id="about-heading">Build with care.<br /><span>Test as a user.</span></h2>
               <div className="about-copy">{profile.about.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
               <div className="role-list" aria-label="Professional roles">
@@ -420,7 +452,7 @@ function App() {
 
         <section className="process-section section-wrap" id="process" aria-labelledby="process-heading">
           <div className="section-heading process-heading" data-reveal>
-            <div><p className="eyebrow"><span className="section-number">06</span> / HOW I WORK</p><h2 id="process-heading">A clear path from<br /><span>idea to launch.</span></h2></div>
+            <div><p className="eyebrow"><span className="section-number">07</span> / HOW I WORK</p><h2 id="process-heading">A clear path from<br /><span>idea to launch.</span></h2></div>
             <p className="section-summary">A straightforward process that keeps the goals, scope, and review visible as the work moves forward.</p>
           </div>
           <div className="process-grid">
@@ -436,7 +468,7 @@ function App() {
 
         <section className="skills-section section-wrap" id="skills" aria-labelledby="skills-heading">
           <div className="section-heading skills-heading">
-            <div><p className="eyebrow"><span className="section-number">07</span> / SKILLS</p><h2 id="skills-heading">Tools of<br /><span>the trade.</span></h2></div>
+            <div><p className="eyebrow"><span className="section-number">08</span> / SKILLS</p><h2 id="skills-heading">Tools of<br /><span>the trade.</span></h2></div>
             <p className="section-summary">A practical range across frontend and backend development, mobile apps, data, testing, and delivery.</p>
           </div>
           <div className="skills-grid" data-reveal>
@@ -451,7 +483,7 @@ function App() {
 
         <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-heading">
           <div className="contact-heading">
-            <p className="eyebrow"><span className="section-number">08</span> / GET IN TOUCH</p>
+            <p className="eyebrow"><span className="section-number">09</span> / GET IN TOUCH</p>
             <h2 id="contact-heading">Let’s make<br /><span>something useful.</span></h2>
           </div>
           <div className="contact-panel" data-reveal>
@@ -473,7 +505,7 @@ function App() {
 
       <footer className="site-footer">
         <a className="footer-brand" href="#top"><Monogram /><span>Back to the beginning</span><ArrowIcon diagonal /></a>
-        <nav className="footer-nav" aria-label="Footer navigation"><a href="#work">Work</a><a href="#case-studies">Case Studies</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+        <nav className="footer-nav" aria-label="Footer navigation"><a href="#work">Work</a><a href="#case-studies">Case Studies</a><a href="#company-work">Company work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
         {linkedin && <a className="footer-linkedin" href={linkedin.href} target="_blank" rel="noreferrer">LinkedIn <ArrowIcon diagonal /></a>}
         <span>© {year} {profile.name}</span>
       </footer>
